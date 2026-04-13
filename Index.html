@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription Collecte d'Ordures</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-4">
+    <div class="max-w-md mx-auto bg-white rounded-lg shadow-md p-6">
+        <h1 class="text-2xl font-bold text-center mb-2 text-green-600">🗑️ Service de Collecte</h1>
+        <p class="text-center text-gray-600 mb-6">Inscription pour le ramassage du samedi</p>
+
+        <form id="clientForm" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium mb-1">Nom complet *</label>
+                <input type="text" id="nom" required class="w-full p-3 border rounded-lg" placeholder="Ex: Jean Dupont">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-1">Localité / Quartier *</label>
+                <input type="text" id="localite" required class="w-full p-3 border rounded-lg" placeholder="Ex: Bafoussam, Quartier Haoussa">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-1">Numéro de téléphone *</label>
+                <input type="tel" id="telephone" required class="w-full p-3 border rounded-lg" placeholder="Ex: 6XX XXX XXX">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-1">Message au gérant</label>
+                <textarea id="message" rows="3" class="w-full p-3 border rounded-lg" placeholder="Questions, réclamations..."></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-green-600 text-white py-3 rounded-lg font-bold">
+                Envoyer ma demande
+            </button>
+        </form>
+
+        <div id="confirmation" class="hidden mt-6 p-4 bg-green-50 border-green-200 rounded-lg">
+            <p class="font-bold text-green-700">✅ Demande enregistrée!</p>
+            <p class="text-sm mt-2">1. Téléchargez le fichier ci-dessous</p>
+            <p class="text-sm">2. Envoyez-le au gérant sur WhatsApp au <strong>656521785</strong></p>
+            <a id="downloadLink" class="block mt-3 text-center bg-blue-600 text-white py-2 rounded-lg">Télécharger ma fiche</a>
+        </div>
+
+        <div class="mt-6 text-center">
+            <a id="whatsappLink" href="#" class="text-green-600 underline">Ou contacter le gérant sur WhatsApp directement</a>
+        </div>
+    </div>
+
+    <script>
+        // REMPLACE CE NUMÉRO PAR TON NUMÉRO WHATSAPP
+        const NUMERO_GERANT = "237656521785";
+
+        document.getElementById('whatsappLink').href = `https://wa.me/${NUMERO_GERANT}?text=Bonjour, je veux m'inscrire au service de collecte`;
+
+        document.getElementById('clientForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const client = {
+                nom: document.getElementById('nom').value,
+                localite: document.getElementById('localite').value,
+                telephone: document.getElementById('telephone').value,
+                message: document.getElementById('message').value,
+                dateInscription: new Date().toISOString()
+            };
+
+            const dataStr = JSON.stringify(client, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+
+            const downloadLink = document.getElementById('downloadLink');
+            downloadLink.href = url;
+            downloadLink.download = `inscription-${client.nom.replace(/\s+/g, '-')}.json`;
+
+            document.getElementById('confirmation').classList.remove('hidden');
+            document.getElementById('clientForm').classList.add('hidden');
+        });
+    </script>
+</body>
+</html>
